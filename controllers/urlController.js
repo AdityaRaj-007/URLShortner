@@ -12,7 +12,9 @@ export const generateShortUrl = async (req, res) => {
     visitHistory: [],
   });
 
-  return res.status(201).json({ urlId: shortId });
+  return res.render("home", { id: shortId });
+
+  //return res.status(201).json({ urlId: shortId });
 };
 
 export const getAnalytics = async (req, res) => {
@@ -20,10 +22,8 @@ export const getAnalytics = async (req, res) => {
 
   const result = await URL.findOne({ shortUrl: shortId });
 
-  return res
-    .status(200)
-    .json({
-      noOfVisits: result.visitHistory.length,
-      analytics: result.visitHistory,
-    });
+  return res.status(200).json({
+    noOfVisits: result.visitHistory.length,
+    analytics: result.visitHistory,
+  });
 };

@@ -1,4 +1,5 @@
 import express from "express";
+import path from "path";
 import { router as urlRouter } from "./routes/urlRoutes.js";
 import "dotenv/config";
 import { connectDB } from "./utils/db.js";
@@ -7,13 +8,17 @@ import URL from "./models/urlModel.js";
 const app = express();
 const PORT = 8000;
 
-connectDB();
+app.set("view engine", "ejs");
+app.set("views", path.resolve("./views"));
+
+await connectDB();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 app.use("/api/url", urlRouter);
 
-app.get("/:shortId", async (req, res) => {
+app.get("/url/:shortId", async (req, res) => {
   const shortId = req.params.shortId;
   const urlData = await URL.findOneAndUpdate(
     { shortUrl: shortId },
@@ -21,8 +26,16 @@ app.get("/:shortId", async (req, res) => {
   );
 
   console.log(urlData);
+  if (!urlData) {
+    return res.status(404).send("Short URL not found");
+  }
 
   return res.redirect(urlData.redirectUrl);
+});
+
+app.use("/", async (req, res) => {
+  const allUrls = await URL.find({});
+  return res.render("home", { urls: allUrls });
 });
 
 app.listen(PORT, () => console.log(`Server is running on PORT: ${PORT}`));
