@@ -10,6 +10,7 @@ export const generateShortUrl = async (req, res) => {
     shortUrl: shortId,
     redirectUrl: body.url,
     visitHistory: [],
+    createdBy: req.user._id,
   });
 
   return res.render("home", { id: shortId });
