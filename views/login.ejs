@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+      body {
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      .signupForm {
+        max-width: 400px;
+      }
+
+      button {
+        margin-top: 12px;
+      }
+
+      .signupForm form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .error {
+        margin: 10px auto;
+        color: red;
+      }
+    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogIn</title>
+  </head>
+  <body>
+    <h1>LogIn</h1>
+
+    <div class="signupForm">
+      <form method="POST" action="/api/user/login">
+        <label for="email">Email: </label>
+        <input type="email" required name="email" id="email" />
+        <label for="password">Password: </label>
+        <input type="password" required name="password" id="password" />
+
+        <button type="submit">LogIn</button>
+      </form>
+    </div>
+
+    <% if (locals.error) { %>
+    <p class="error"><%= error %></p>
+    <% } %>
+  </body>
+</html>

@@ -1,6 +1,8 @@
 import express from "express";
 import path from "path";
 import { router as urlRouter } from "./routes/urlRoutes.js";
+import { router as userRouter } from "./routes/userRoutes.js";
+import { router as staticRouter } from "./routes/staticRoutes.js";
 import "dotenv/config";
 import { connectDB } from "./utils/db.js";
 import URL from "./models/urlModel.js";
@@ -17,6 +19,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.use("/api/url", urlRouter);
+app.use("/", staticRouter);
+app.use("/api/user", userRouter);
 
 app.get("/url/:shortId", async (req, res) => {
   const shortId = req.params.shortId;
@@ -31,11 +35,6 @@ app.get("/url/:shortId", async (req, res) => {
   }
 
   return res.redirect(urlData.redirectUrl);
-});
-
-app.use("/", async (req, res) => {
-  const allUrls = await URL.find({});
-  return res.render("home", { urls: allUrls });
 });
 
 app.listen(PORT, () => console.log(`Server is running on PORT: ${PORT}`));
