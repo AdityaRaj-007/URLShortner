@@ -16,9 +16,9 @@ export const isUserLoggedIn = async (req, res, next) => {
 
 export const isAuthenticated = async (req, res, next) => {
   const userUid = req.cookies?.uid;
-  console.log(userUid);
+  //console.log(userUid);
   const user = getUser(userUid);
-  console.log(user);
+  //console.log(user);
   req.user = user;
   next();
 };
